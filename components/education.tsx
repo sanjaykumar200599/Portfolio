@@ -8,32 +8,23 @@ import { GraduationCap, Calendar } from "lucide-react"
 const Education = () => {
   const educationItems = [
     {
-      title: "Computer Science and Engineering",
-      organization: "St Joseph Engineering College, Mangaluru",
+      title: "Bachelor of Engineering in Computer Science and Engineering",
+      organization: "St Joseph Engineering College",
       date: "2026",
-      description:
-        "Currently studying Computer Science and Engineering. Enthusiastic about crafting digital solutions through web dev, database design, and cloud platforms",
-      icon: <GraduationCap className="h-6 w-6" />,
-      tags: ["ComputerScience","FullStackDeveloper","WebDevelopment"],
+     description:
+      "Graduated with a CGPA of 9.47/10, with a strong foundation in software engineering, full-stack development, and AI technologies.",
+       icon: <GraduationCap className="h-6 w-6" />,
+      tags: ["Computer Science", "Software Engineering"],
     },
     {
-      title: "Completed Pre-University education with PCMC stream",
-      organization: "Vivekananda Pre University College, Puttur",
+      title: "Pre-University Education (PCMC)",
+      organization: "Vivekananda Pre University College",
       date: "2022",
       description:
-        "Completed PUC with a major focus on Physics, Chemistry, Mathematics, and Computer Science.",
+        "Completed Pre-University education with a focus on Physics, Chemistry, Mathematics, and Computer Science.",
       icon: <GraduationCap className="h-6 w-6" />,
       tags: ["PCMC", "Computer Science"],
     },
-    {
-        title: "Primary & High School",
-        organization: "Vivekananda English Medium School, Puttur",
-        date: "2020",
-        description: "Completed foundational education with strong emphasis on core subjects including science, mathematics, and languages.",
-        icon: <GraduationCap className="h-6 w-6" />,
-        tags: ["Primary Education", "High School", "Science", "Mathematics"],
-        }
-
   ]
 
   return (
@@ -46,7 +37,9 @@ const Education = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Education</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Education
+          </h2>
           <div className="w-20 h-1 bg-primary mx-auto mb-8"></div>
         </motion.div>
 
@@ -64,7 +57,9 @@ const Education = () => {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
                 className={`relative mb-12 md:mb-8 ${
-                  index % 2 === 0 ? "md:pr-12 md:text-right md:ml-0 md:mr-auto" : "md:pl-12 md:ml-auto md:mr-0"
+                  index % 2 === 0
+                    ? "md:pr-12 md:text-right md:ml-0 md:mr-auto"
+                    : "md:pl-12 md:ml-auto md:mr-0"
                 } md:w-1/2 pl-12 md:pl-0`}
               >
                 {/* Timeline dot */}
@@ -74,9 +69,11 @@ const Education = () => {
 
                 {/* Date badge */}
                 <div
-                  className={`absolute top-0 ${
-                    index % 2 === 0 ? "left-12 md:left-auto md:right-full md:mr-8" : "left-12 md:left-full md:ml-8"
-                  } -translate-y-1/2`}
+                  className={`mb-3 md:mb-0 md:absolute md:top-0 ${
+                    index % 2 === 0
+                      ? "md:left-auto md:right-full md:mr-3"
+                      : "md:left-full md:ml-8"
+                  } md:-translate-y-1/2`}
                 >
                   <Badge variant="outline" className="flex items-center gap-1 bg-card">
                     <Calendar className="h-3 w-3" />
@@ -86,12 +83,22 @@ const Education = () => {
 
                 <Card className="bg-card/50 backdrop-blur-sm border border-border/50 shadow-lg">
                   <CardContent className="p-6">
-                    <h3 className="text-xl font-semibold">{item.title}</h3>
-                    <p className="text-primary font-medium mb-2">{item.organization}</p>
-                    <p className="text-foreground/70 mb-4">{item.description}</p>
+                    <h3 className="text-xl font-semibold">
+                      {item.title}
+                    </h3>
+                    <p className="text-primary font-medium mb-2">
+                      {item.organization}
+                    </p>
+                    <p className="text-foreground/70 mb-4">
+                      {item.description}
+                    </p>
                     <div className="flex flex-wrap gap-2">
                       {item.tags.map((tag) => (
-                        <Badge key={tag} variant="secondary" className="bg-primary/10">
+                        <Badge
+                          key={tag}
+                          variant="secondary"
+                          className="bg-primary/10"
+                        >
                           {tag}
                         </Badge>
                       ))}
